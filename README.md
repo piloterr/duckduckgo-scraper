@@ -14,7 +14,7 @@ Use it for SEO rank tracking, SERP monitoring, ad intelligence, market research 
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [DuckDuckGo Search API](#duckduckgo-search-api) | `/v2/duckduckgo/search` | 1 | Query DuckDuckGo via API and retrieve structured organic results with region and language. |
+| [DuckDuckGo Search API](#duckduckgo-search-api) | `/v2/duckduckgo/search` | 100 | Query DuckDuckGo via API and retrieve structured organic results with region and language. |
 
 ## Table of contents
 
@@ -46,7 +46,7 @@ pip install requests        # Python
 
 Query DuckDuckGo via API and retrieve structured organic results with region and language.
 
-`GET | POST https://api.piloterr.com/v2/duckduckgo/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/duckduckgo/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -211,7 +211,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/duckduckgo/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/duckduckgo/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the DuckDuckGo API return?
 
