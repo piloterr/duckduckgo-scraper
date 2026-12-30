@@ -1,20 +1,20 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="DuckDuckGo Scraper API by Piloterr – scrape DuckDuckGo data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=duckduckgo-scraper"><img src="images/banner.png" alt="DuckDuckGo Scraper API by Piloterr – scrape DuckDuckGo data as JSON" width="100%"></a>
 </p>
 
 # DuckDuckGo Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=duckduckgo-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr DuckDuckGo Scraper API** lets you extract public data from DuckDuckGo as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **DuckDuckGo Search API** — Query DuckDuckGo via API and retrieve structured organic results with region and language.
+- **DuckDuckGo Search API** — Search DuckDuckGo and get its organic results as JSON: position, title, link, domain and snippet for each hit, with a region and language of your choice.
 
 Use it for SEO rank tracking, SERP monitoring, ad intelligence, market research or grounding LLM answers with fresh search results.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [DuckDuckGo Search API](#duckduckgo-search-api) | `/v2/duckduckgo/search` | 100 | Query DuckDuckGo via API and retrieve structured organic results with region and language. |
+| [DuckDuckGo Search API](#duckduckgo-search-api) | `/v2/duckduckgo/search` | 100 | Search DuckDuckGo and get its organic results as JSON |
 
 ## Table of contents
 
@@ -30,7 +30,7 @@ Use it for SEO rank tracking, SERP monitoring, ad intelligence, market research 
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=duckduckgo-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -44,7 +44,7 @@ pip install requests        # Python
 
 ## DuckDuckGo Search API
 
-Query DuckDuckGo via API and retrieve structured organic results with region and language.
+Search DuckDuckGo and get its organic results as JSON: position, title, link, domain and snippet for each hit, with a region and language of your choice.
 
 `GET | POST https://api.piloterr.com/v2/duckduckgo/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -52,10 +52,10 @@ Query DuckDuckGo via API and retrieve structured organic results with region and
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Search query sent to DuckDuckGo Search. |
-| `page` | number | — | Page number. Page 1 is the first page of results. |
-| `gl` | string | — | Country code, for example us, fr, gb, de, jp. |
-| `hl` | string | — | Language code, for example en, fr, de, ja, zh. |
+| `query` | string | ✅ | Search text sent to DuckDuckGo, as you would type it on duckduckgo.com. |
+| `page` | number | — | Result page to read, from 1 to 10; a page above 10 reads page 10. Unset means page 1. |
+| `gl` | string | — | Country code of the search region, such as us, fr, de or gb. Together with hl it sets the DuckDuckGo region; gb is read as uk. Unset means us. |
+| `hl` | string | — | Language code of the results, such as en, fr, de or ja. Together with gl it sets the DuckDuckGo region. Unset means en. |
 
 ### Python example
 
@@ -155,14 +155,14 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `organic_results[]` | object[] |  |
+| `organic_results[]` | object[] | Organic results of the page, in page order. Each entry has position (rank on the page), title, link (the real destination URL, with the DuckDuckGo redirect unwr |
 | `organic_results[].link` | string |  |
 | `organic_results[].title` | string |  |
 | `organic_results[].domain` | string |  |
 | `organic_results[].snippet` | string |  |
 | `organic_results[].position` | integer |  |
 | `organic_results[].displayed_link` | string |  |
-| `search_parameters` | object |  |
+| `search_parameters` | object | The search the answer belongs to: q (the query), page, engine (duckduckgo), gl (country) and hl (language). |
 | `search_parameters.q` | string |  |
 | `search_parameters.gl` | string |  |
 | `search_parameters.hl` | string |  |
@@ -196,7 +196,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — DuckDuckGo plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — DuckDuckGo plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=duckduckgo-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -212,7 +212,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/duckduckgo/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/duckduckgo/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=duckduckgo-scraper) for plans.
 
 ### What data does the DuckDuckGo API return?
 
@@ -258,20 +258,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=duckduckgo-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=duckduckgo-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=duckduckgo-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=duckduckgo-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>DuckDuckGo is a trademark of its respective owner. This repository is not affiliated with or endorsed by DuckDuckGo. Examples are released under the MIT license.</sub>
